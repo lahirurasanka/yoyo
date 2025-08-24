@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Contact Form – Send to Email</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <meta name="description" content="A simple contact form that emails submissions using FormSubmit." />
+  <style>
+    /* Fallback font if Tailwind CDN is blocked */
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji"; }
+  </style>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-slate-50 to-slate-200 flex items-center justify-center p-4">
+  <!--
+    ✅ ඉතා සරල විදිහ: Backend නැතුව form එකෙන් email ගන්න
+    මෙය https://formsubmit.co සේවාව යොදාගන්නවා. 
+
+    1) පහළ form action හි YOUR_EMAIL@DOMAIN.COM කියන තැනට ඔබගේ email ලිපිනය දාන්න.
+    2) Save as: contact.html -> browser එකෙන් open කර submit කර බැලුවානම් email එකට data එයි.
+    3) පළවෙනි පාර submit කළාම FormSubmit වෙතින් verify email එකක් එයි. එය confirm කළාම මේ form එක සම්පුර්ණයෙන් වැඩ කරයි.
+
+    ⚠️ සටහන: කවුරුහරි bot submit කිරීම අඩු කරන්න Honeypot field එකක් (website) දාලා තියෙනවා.
+    
+    👉 කැමති නම් _next hidden field එකක් දාලා submission കഴിഞ്ഞාම redirect වෙන්න පුළුවන් (උදා: thank-you.html).
+  -->
+
+  <main class="w-full max-w-xl">
+    <div class="bg-white/90 backdrop-blur shadow-xl rounded-2xl p-6 md:p-8 border border-slate-200">
+      <header class="mb-6 text-center">
+        <h1 class="text-2xl md:text-3xl font-bold text-slate-800">📨 සබඳතා පෝරමය</h1>
+        <p class="text-slate-600 mt-1">ඔබගේ විස්තර ඉදිරිපත් කරන්න. Message එක ඔබගේ e‑mail එකටම එයි.</p>
+      </header>
+
+      <form id="contactForm" class="space-y-4" action="https://formsubmit.co/lahirurasanka338@gmail.com" method="POST" accept-charset="UTF-8">
+        <!-- FormSubmit options -->
+        <input type="hidden" name="_subject" value="New message from your website" />
+        <input type="hidden" name="_template" value="table" />
+        <input type="hidden" name="_captcha" value="false" />
+        <!-- Optional redirect after submit (uncomment and set your URL) -->
+        <!-- <input type="hidden" name="_next" value="https://yourdomain.com/thank-you.html" /> -->
+        <!-- Auto-reply to sender (optional): replace the message text if you want -->
+        <!-- <input type="hidden" name="_autoresponse" value="Thanks! We received your message and will reply soon." /> -->
+
+        <div>
+          <label for="name" class="block text-sm font-medium text-slate-700">නම</label>
+          <input id="name" name="Name" type="text" required placeholder="ඔබගේ නම"
+                 class="mt-1 w-full rounded-xl border-slate-300 focus:border-slate-500 focus:ring-0 px-4 py-2" />
+        </div>
+
+        <div>
+          <label for="email" class="block text-sm font-medium text-slate-700">E‑mail</label>
+          <input id="email" name="Email" type="email" required placeholder="name@example.com"
+                 class="mt-1 w-full rounded-xl border-slate-300 focus:border-slate-500 focus:ring-0 px-4 py-2" />
+        </div>
+
+        <div>
+          <label for="phone" class="block text-sm font-medium text-slate-700">දුරකථන අංකය (ස්වේච්ඡා)</label>
+          <input id="phone" name="Phone" type="tel" placeholder="0771234567"
+                 class="mt-1 w-full rounded-xl border-slate-300 focus:border-slate-500 focus:ring-0 px-4 py-2" />
+        </div>
+
+        <div>
+          <label for="subject" class="block text-sm font-medium text-slate-700">්විෂය</label>
+          <input id="subject" name="Subject" type="text" required placeholder="Message topic"
+                 class="mt-1 w-full rounded-xl border-slate-300 focus:border-slate-500 focus:ring-0 px-4 py-2" />
+        </div>
+
+        <div>
+          <label for="message" class="block text-sm font-medium text-slate-700">පණිවිඩය</label>
+          <textarea id="message" name="Message" rows="5" required placeholder="ඔබගේ පණිවිඩය ලියන්න"
+                    class="mt-1 w-full rounded-xl border-slate-300 focus:border-slate-500 focus:ring-0 px-4 py-2"></textarea>
+        </div>
+
+        <!-- Honeypot (leave blank). If filled, submission is ignored by FormSubmit. -->
+        <div class="hidden">
+          <label>Website <input type="text" name="_honey" tabindex="-1" autocomplete="off" /></label>
+        </div>
+
+        <div class="flex items-center justify-between gap-3 pt-2">
+          <label class="inline-flex items-center gap-2 text-sm text-slate-600">
+            <input id="consent" type="checkbox" required class="rounded border-slate-300" />
+            මම මොයාලගෙන් පිළිතුරක් අත්‍යවශ්‍ය බව සහ data යැවීම සම්මත කරනවා.
+          </label>
+          <button type="submit" id="submitBtn" class="rounded-2xl px-5 py-2.5 font-medium shadow hover:shadow-md transition active:scale-[0.98] bg-slate-900 text-white">
+            යවන්න
+          </button>
+        </div>
+
+        <p id="helper" class="text-xs text-slate-500 mt-2">Submit කළාම මුලින්ම FormSubmit වෙතින් verification e‑mail එකක් එයි. ඒක confirm කරලා ඉක්මණින් test කර බලන්න.</p>
+      </form>
+
+      <div id="success" class="hidden mt-4 rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-900 p-4">
+        ✅ ඔබගේ පණිවිඩය යැවෙනවා. ස්තුතියි!
+      </div>
+      <div id="error" class="hidden mt-4 rounded-xl border border-rose-200 bg-rose-50 text-rose-900 p-4">
+        ❌ යැවීමේදී දෝෂයක් වුනා විය හැක. කරුණාකර පසුව නැවත උත්සාහ කරන්න.
+      </div>
+    </div>
+
+    <footer class="text-center text-xs text-slate-500 mt-6">
+      <p>© <span id="year"></span> Your Website</p>
+    </footer>
+  </main>
+
+  <script>
+    // Dynamic year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Basic UX: disable button on submit to avoid double submissions
+    const form = document.getElementById('contactForm');
+    const submitBtn = document.getElementById('submitBtn');
+    const success = document.getElementById('success');
+    const error = document.getElementById('error');
+
+    form.addEventListener('submit', function () {
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'යැවෙමින්...';
+      // For non-JS fallback, FormSubmit will still handle the POST and show its own thank-you page
+      // Below block is only for optimistic feedback if the browser stays on the page (e.g., popup blockers)
+      setTimeout(() => { success.classList.remove('hidden'); }, 600);
+    });
+
+    // If you deploy with your own backend (PHP/Node), you can replace action URL and handle fetch here.
+  </script>
+</body>
+</html>
